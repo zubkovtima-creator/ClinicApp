@@ -1,0 +1,38 @@
+@model ClinicApp.Models.Appointment
+
+@{
+    ViewData["Title"] = "Видалити запис";
+}
+
+<h1>Видалити запис</h1>
+
+<div class="alert alert-danger">
+    <h4>Ви впевненi, що хочете видалити цей запис?</h4>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Пацiєнт</dt>
+            <dd class="col-sm-9">@Model.PatientName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.PatientPhone</dd>
+
+            <dt class="col-sm-3">Лiкар</dt>
+            <dd class="col-sm-9">@Model.Doctor?.FullName</dd>
+
+            <dt class="col-sm-3">Дата та час</dt>
+            <dd class="col-sm-9">@Model.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</dd>
+
+            <dt class="col-sm-3">Примiтки</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Пiдтвердити видалення</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

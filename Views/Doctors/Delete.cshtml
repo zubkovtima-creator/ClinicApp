@@ -1,0 +1,36 @@
+@model ClinicApp.Models.Doctor
+
+@{
+    ViewData["Title"] = "Видалити лiкаря";
+}
+
+<h1>Видалити лiкаря</h1>
+
+<div class="alert alert-danger">
+    <h4>Ви впевненi, що хочете видалити цього лiкаря?</h4>
+    <p>Разом з лiкарем будуть видаленi всi його записи!</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ПIБ</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+
+            <dt class="col-sm-3">Спецiалiзацiя</dt>
+            <dd class="col-sm-9">@Model.Specialization</dd>
+
+            <dt class="col-sm-3">Кiлькiсть записiв</dt>
+            <dd class="col-sm-9">@Model.Appointments?.Count</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Пiдтвердити видалення</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

@@ -1,0 +1,37 @@
+@model IEnumerable<ClinicApp.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Записи до лiкаря";
+}
+
+<h1>Записи до лiкаря: @ViewBag.DoctorName</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Пацiєнт</th>
+            <th>Телефон</th>
+            <th>Дата та час</th>
+            <th>Примiтки</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">Немає записiв до цього лiкаря</td>
+            </tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PatientName</td>
+                <td>@item.PatientPhone</td>
+                <td>@item.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Назад до всiх записiв</a>
